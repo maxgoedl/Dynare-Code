@@ -27,6 +27,17 @@ This mod-file shows how to:
 - use a **conditional steady state** as an approximate terminal condition when the economy only converges asymptotically
 - set **initial conditions from data** (1948 NIPA values) by backing out the technology levels
 
+### Eric Sims Notes
+
+Mod-files based on Eric Sims's lecture notes for his PhD course "Graduate Macro Theory II" at the University of Notre Dame. The notes are available on [his teaching page](https://sites.google.com/site/ericrsims/teaching).
+
+#### NK_basic.mod
+
+The basic New Keynesian model with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes). Monetary policy follows either an AR(1) rule for nominal money growth or a Taylor rule. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
+
+Reproduces impulse responses to productivity shocks and monetary policy shocks under two alternative specifications of monetary policy (money supply rule vs. Taylor rule).
+
+
 ## License
 
 Some files build on templates from Johannes Pfeifer's [DSGE_mod](https://github.com/JohannesPfeifer/DSGE_mod) repository, which is released under the GNU General Public License v3. The mod-files in this repository are distributed under the same license.
