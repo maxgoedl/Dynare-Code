@@ -16,9 +16,11 @@ Parts of the code and documentation in this repository were developed with the a
 
 ## Content
 
-### AG_unbalanced_growth.mod
+### Acemoglu & Guerrieri 2008
 
 Discrete-time version of Acemoglu, Daron and Guerrieri, Veronica (2008): "Capital Deepening and Nonbalanced Economic Growth", *Journal of Political Economy*, 116(3), pp. 467-498 (NBER Working Paper 12475, 2006/2007).
+
+#### AG_unbalanced_growth.mod
 
 Replicates the benchmark calibration of Section 4: Table 1 (relative output, relative employment and the capital share, 1948 vs. 2004) and Figure 3 (λ, κ, r and σ_K over 3000 years for ε = 0.4, 0.5, 0.6). The 1948 values in Table 1 are matched exactly. The changes up to 2004 come out at about two thirds of the paper's. The interest rate path differs from Figure 3, most likely because of the polynomial approximation used in the paper (see the header for details).
 
@@ -33,7 +35,7 @@ Mod-files based on Eric Sims's lecture notes for his PhD course "Graduate Macro 
 
 #### NK_basic.mod
 
-The **basic New Keynesian model** with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes).
+Contains the **basic New Keynesian model** with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes).
 
 Monetary policy follows either **money growth rule** or a **Taylor rule**. The mod-file reproduces impulse responses to productivity shocks and monetary policy shocks. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
 
