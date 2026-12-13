@@ -33,8 +33,9 @@ Mod-files based on Eric Sims's lecture notes for his PhD course "Graduate Macro 
 
 #### NK_basic.mod
 
-The **basic New Keynesian model** with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes). Monetary policy follows either an AR(1) rule for nominal money growth or a Taylor rule. 
-The mod-file reproduces impulse responses to productivity shocks and monetary policy shocks. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
+The **basic New Keynesian model** with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes).
+
+Monetary policy follows either **money growth rule** or a **Taylor rule**. The mod-file reproduces impulse responses to productivity shocks and monetary policy shocks. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
 
 
 ## License
