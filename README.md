@@ -29,13 +29,12 @@ This mod-file shows how to:
 
 ### Eric Sims Notes
 
-Mod-files based on Eric Sims's lecture notes for his PhD course "Graduate Macro Theory II" at the University of Notre Dame. The notes are available on [his teaching page](https://sites.google.com/site/ericrsims/teaching).
+Mod-files based on Eric Sims's lecture notes for his PhD course "Graduate Macro Theory II" at the University of Notre Dame. The notes are available on [his teaching page](https://sites.nd.edu/esims/courses/ph-d-macro-theory-ii/).
 
 #### NK_basic.mod
 
-The basic New Keynesian model with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes). Monetary policy follows either an AR(1) rule for nominal money growth or a Taylor rule. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
-
-Reproduces impulse responses to productivity shocks and monetary policy shocks under two alternative specifications of monetary policy (money supply rule vs. Taylor rule).
+The **basic New Keynesian model** with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes). Monetary policy follows either an AR(1) rule for nominal money growth or a Taylor rule. 
+The mod-file reproduces impulse responses to productivity shocks and monetary policy shocks. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
 
 
 ## License
