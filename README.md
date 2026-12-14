@@ -2,25 +2,31 @@
 
 A collection of Dynare mod-files for macro models. The primary goal is to provide transparent, self-contained replication files that document every modelling and calibration choice and can serve as a starting point for further model analysis and development. The secondary goal is to illustrate useful Dynare techniques.
 
-## Replicability notes
+### Replicability notes
 
 Each mod-file has a header that states which results of the original paper are replicated. It also records where and why the implementation differs from the paper (e.g. continuous vs. discrete time, solution method) and any errors or inconsistencies found in the original.
 
-## Compatibility
+### Compatibility
 
 The mod-files have been tested with Dynare 7.0. Earlier Dynare versions may not support some features used here (e.g. `shocks(overwrite)` or macro-processor loops).
 
-## Acknowledgements
+### Acknowledgements
 
 Parts of the code and documentation in this repository were developed with the assistance of Claude (Anthropic). All model implementations were checked against the original papers by the author, who is responsible for any remaining errors.
 
-## Content
+### License
 
-### Acemoglu & Guerrieri 2008
+Some files build on templates from Johannes Pfeifer's [DSGE_mod](https://github.com/JohannesPfeifer/DSGE_mod) repository, which is released under the GNU General Public License v3. The mod-files in this repository are distributed under the same license.
+
+
+# Content
+
+
+## Acemoglu & Guerrieri 2008
 
 Discrete-time version of Acemoglu, Daron and Guerrieri, Veronica (2008): "Capital Deepening and Nonbalanced Economic Growth", *Journal of Political Economy*, 116(3), pp. 467-498 (NBER Working Paper 12475, 2006/2007).
 
-#### AG_unbalanced_growth.mod
+### AG_unbalanced_growth.mod
 
 Replicates the benchmark calibration of Section 4: Table 1 (relative output, relative employment and the capital share, 1948 vs. 2004) and Figure 3 (λ, κ, r and σ_K over 3000 years for ε = 0.4, 0.5, 0.6). The 1948 values in Table 1 are matched exactly. The changes up to 2004 come out at about two thirds of the paper's. The interest rate path differs from Figure 3, most likely because of the polynomial approximation used in the paper (see the header for details).
 
@@ -29,11 +35,12 @@ This mod-file shows how to:
 - use a **conditional steady state** as an approximate terminal condition when the economy only converges asymptotically
 - set **initial conditions from data** (1948 NIPA values) by backing out the technology levels
 
-### Eric Sims Notes
+
+## Eric Sims' Lecture Notes
 
 Mod-files based on Eric Sims's lecture notes for his PhD course "Graduate Macro Theory II" at the University of Notre Dame. The notes are available on [his teaching page](https://sites.nd.edu/esims/courses/ph-d-macro-theory-ii/).
 
-#### RBC_basic.mod
+### RBC_basic.mod
 
 Contains the basic real business cycle model with log utility over consumption, Cobb-Douglas production and an AR(1) process for TFP, following "Business Cycle Facts and the Quantitative Performance of the RBC Model" (Spring 2024 version of the notes). Two specifications of the disutility of labor are implemented: log utility over leisure, θ·ln(1−N), and a constant Frisch elasticity, θ·N^(1+η)/(1+η) with η = 1. The specification is chosen with a macro switch: `dynare RBC_basic -Dfrisch_model=0` or `-Dfrisch_model=1`.
 
@@ -43,7 +50,7 @@ This mod-file shows how to:
 - **calibrate parameters from steady-state targets** inside the `steady_state_model` block (θ from the hours target), so that both specifications share the same steady state
 - compute **theoretical HP-filtered moments** in Dynare and assemble a **table of business cycle moments** from `oo_.var` and `oo_.autocorr`, instead of simulating and filtering in a separate MATLAB script
 
-#### NK_basic.mod
+### NK_basic.mod
 
 Contains the basic New Keynesian model with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes). Monetary policy follows either a money growth rule or a Taylor rule. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
 
@@ -54,6 +61,3 @@ This mod-file shows how to:
 - report **impulse responses in log deviations**, by adding log variables in a macro loop
 - **re-solve the model for different parameter values** (`set_param_value` and repeated `stoch_simul` calls in a macro loop) and plot the results in one figure, including IRFs that are zero and therefore not stored by Dynare
 
-## License
-
-Some files build on templates from Johannes Pfeifer's [DSGE_mod](https://github.com/JohannesPfeifer/DSGE_mod) repository, which is released under the GNU General Public License v3. The mod-files in this repository are distributed under the same license.
