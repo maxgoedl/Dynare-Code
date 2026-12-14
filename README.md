@@ -1,6 +1,6 @@
 # Dynare-Code
 
-A collection of Dynare mod-files for macro models. The goal is to provide transparent, self-contained replication files that document every modelling and calibration choice and can serve as a starting point for further model development.
+A collection of Dynare mod-files for macro models. The primary goal is to provide transparent, self-contained replication files that document every modelling and calibration choice and can serve as a starting point for further model analysis and development. The secondary goal is to illustrate useful Dynare techniques.
 
 ## Replicability notes
 
