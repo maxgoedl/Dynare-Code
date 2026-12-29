@@ -50,6 +50,17 @@ This mod-file shows how to:
 - **calibrate parameters from steady-state targets** inside the `steady_state_model` block (θ from the hours target), so that both specifications share the same steady state
 - compute **theoretical HP-filtered moments** in Dynare and assemble a **table of business cycle moments** from `oo_.var` and `oo_.autocorr`, instead of simulating and filtering in a separate MATLAB script
 
+### RBC_fiscal.mod
+
+Contains the RBC model with government spending and taxes, following "Fiscal Policy in the RBC Model" (Spring 2024 version of the notes). The file `store_irfs.m` must be in the same folder.
+
+Replicates the impulse responses to government spending shocks and to labor and capital tax shocks in the two regimes with distortionary taxes. The impact government spending multipliers are matched exactly. Also computes the optimal long-run tax rates of Section 6. The notes report an optimal government spending share of ω = 0.1679. This is probably a typo: the reported tax rates and the government budget constraint imply ω = 0.1697.
+
+This mod-file shows how to:
+- implement **nested fiscal regimes** in one mod-file with the macro processor, with variables, shocks and equations that depend on the regime
+- pin down a **tax rate from the steady-state government budget constraint** inside the `steady_state_model` block
+- compute **optimal steady-state policy** by maximizing steady-state utility subject to the government budget constraint, with MATLAB code after the Dynare commands
+
 ### NK_basic.mod
 
 Contains the basic New Keynesian model with Calvo pricing and money in the utility function, following "The Basic New Keynesian Model" (Spring 2024 version of the notes). Monetary policy follows either a money growth rule or a Taylor rule. The policy rule is chosen with a macro switch: `dynare NK_basic -Dtaylor_rule=0` or `-Dtaylor_rule=1`.
