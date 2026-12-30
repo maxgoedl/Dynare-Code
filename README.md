@@ -50,6 +50,17 @@ This mod-file shows how to:
 - **calibrate parameters from steady-state targets** inside the `steady_state_model` block (θ from the hours target), so that both specifications share the same steady state
 - compute **theoretical HP-filtered moments** in Dynare and assemble a **table of business cycle moments** from `oo_.var` and `oo_.autocorr`, instead of simulating and filtering in a separate MATLAB script
 
+### RBC_extensions.mod
+
+Contains common extensions of the basic real business cycle model following "Extensions of Basic RBC Framework" (Spring 2024 version of the notes). One model nests all extensions. Each extension is governed by a parameter.
+
+Replicates the impulse response graphs in the lecture notes. The graphs for preference and investment shocks match an inverse Frisch elasticity of 0 (the notes state 1), and those for money growth shocks match ζ = 0.5 (the notes state 2). See the header for details.
+
+This mod-file shows how to:
+- **nest many extensions** in one model and switch them off by parameter values instead of macro switches
+- run **all experiments in one loop** over a compact table of parameter values
+- **detrend** a model with permanent productivity shocks and recover the impulse responses in levels
+
 ### RBC_fiscal.mod
 
 Contains the RBC model with government spending and taxes, following "Fiscal Policy in the RBC Model" (Spring 2024 version of the notes). The file `store_irfs.m` must be in the same folder.
